@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_267ad97d38a0f0b06f2b7a4f5829a9f1 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 9999; background: rgba(255,255,255,0.92);
+    padding: 8px 14px; border-radius: 6px; border: 1px solid #aaa;
+    font-family: Arial, sans-serif; font-size: 14px;">
+    <b>Kyiv incidents heatmap</b><br>
+    <span style="font-size:11px;">79 geolocated incidents | 2026-04-28 – 2026-07-19</span>
+</div>
+    
+            <div class="folium-map" id="map_267ad97d38a0f0b06f2b7a4f5829a9f1" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_267ad97d38a0f0b06f2b7a4f5829a9f1 = L.map(
+                "map_267ad97d38a0f0b06f2b7a4f5829a9f1",
+                {
+                    center: [50.44786148101266, 30.518902860759493],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_267ad97d38a0f0b06f2b7a4f5829a9f1);
+
+            
+
+        
+    
+            var tile_layer_5ac248be6c581275898d8cfd26101f5e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.55,
+}
+
+            );
+        
+    
+            tile_layer_5ac248be6c581275898d8cfd26101f5e.addTo(map_267ad97d38a0f0b06f2b7a4f5829a9f1);
+        
+    
+            var tile_layer_68405ffda5b635bf2ee9f2d9b1b2c307 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.8,
+}
+
+            );
+        
+    
+            var feature_group_9e87809f4c0e9b7f14b14f2f36d00d96 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_8e751f501f61bcee0aa056ea221e7446 = L.heatLayer(
+                [[50.423737, 30.452692, 1], [50.47228, 30.350418, 1], [50.4624, 30.47149, 1], [50.46868, 30.3861, 1], [50.419304, 30.655115, 1], [50.4733, 30.51848, 1], [50.42718, 30.6789, 1], [50.44691, 30.62262, 1], [50.43133, 30.6791, 1], [50.49211, 30.482332, 1], [50.43473, 30.62327, 1], [50.51334, 30.46056, 1], [50.5016, 30.42296, 1], [50.42734, 30.5259, 1], [50.49275, 30.46649, 1], [50.37866, 30.47716, 1], [50.46177, 30.48235, 1], [50.41541, 30.70039, 1], [50.42335, 30.398457, 1], [50.43519, 30.55745, 1], [50.45589, 30.657648, 1], [50.44291, 30.5186, 1], [50.41005, 30.61288, 1], [50.41452, 30.41144, 1], [50.45223, 30.65034, 1], [50.493134, 30.523975, 1], [50.49109, 30.41648, 1], [50.39993, 30.51395, 1], [50.41779, 30.53097, 1], [50.39898, 30.49054, 1], [50.45765, 30.48047, 1], [50.44453, 30.43656, 1], [50.46633, 30.51732, 1], [50.46887, 30.6336, 1], [50.43364, 30.54473, 1], [50.42765, 30.68332, 1], [50.4536, 30.49293, 1], [50.36921, 30.6075, 1], [50.45652, 30.44709, 1], [50.5116, 30.45592, 1], [50.486282, 30.491383, 1], [50.51846, 30.45715, 1], [50.43953, 30.447668, 1], [50.418503, 30.67004, 1], [50.45542, 30.64385, 1], [50.45311, 30.45156, 1], [50.503754, 30.616102, 1], [50.40261, 30.67248, 1], [50.38472, 30.5459, 1], [50.49737, 30.47831, 1], [50.44223, 30.36699, 1], [50.46175, 30.463701, 1], [50.5068, 30.4277, 1], [50.44979, 30.52807, 1], [50.42628, 30.67804, 1], [50.45524, 30.43496, 1], [50.47684, 30.53053, 1], [50.44522, 30.41798, 1], [50.50642, 30.42829, 1], [50.423737, 30.452692, 1], [50.49962, 30.49874, 1], [50.46348, 30.59881, 1], [50.4645, 30.46356, 1], [50.45905, 30.40176, 1], [50.413456, 30.428665, 1], [50.36434, 30.46454, 1], [50.4587, 30.48694, 1], [50.5238, 30.63343, 1], [50.40703, 30.52155, 1], [50.41093, 30.47389, 1], [50.42484, 30.5317, 1], [50.45987, 30.46045, 1], [50.4447, 30.51058, 1], [50.40321, 30.65522, 1], [50.40942, 30.61994, 1], [50.4527, 30.38304, 1], [50.48424, 30.485588, 1], [50.41996, 30.52673, 1], [50.39565, 30.6063, 1]],
+                {
+  "minOpacity": 0.25,
+  "maxZoom": 15,
+  "radius": 28,
+  "blur": 22,
+  "gradient": {
+  0.15: "#6a5acd",
+  0.4: "#4169e1",
+  0.65: "#00bfff",
+  0.82: "#00ff7f",
+  1.0: "#ffff00",
+},
+}
+            );
+        
+    
+            heat_map_8e751f501f61bcee0aa056ea221e7446.addTo(feature_group_9e87809f4c0e9b7f14b14f2f36d00d96);
+        
+    
+            feature_group_9e87809f4c0e9b7f14b14f2f36d00d96.addTo(map_267ad97d38a0f0b06f2b7a4f5829a9f1);
+        
+    
+            var feature_group_ff6d725edcd08afab61bf55d54241a83 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_3b6e609c2528b9a74c252d7e8befc092 = L.circleMarker(
+                [50.4624, 30.47149],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_d248f19d07f10abef087c43604120173 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_56e254bf2c8fb95ad803309f5482f224 = $(`<div id="html_56e254bf2c8fb95ad803309f5482f224" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:0df9f277<hr style="margin:6px 0">           RA attacked the city with concentrated loitering munitions attack (LMs) and missiles, killing 2 civilians, injuring 81 civilians, damaging military facilities, educational facilities, apartment buildings, vehicles and other civilian infrastructure. The attack also caused collateral damage to the private apartments of an INGO staff member and a LNGO staff member.         </div>         </div>`)[0];
+                popup_d248f19d07f10abef087c43604120173.setContent(html_56e254bf2c8fb95ad803309f5482f224);
+            
+        
+
+        circle_marker_3b6e609c2528b9a74c252d7e8befc092.bindPopup(popup_d248f19d07f10abef087c43604120173)
+        ;
+
+        
+    
+    
+            circle_marker_3b6e609c2528b9a74c252d7e8befc092.bindTooltip(
+                `<div>
+                     2026-05-24 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a243a7f0b698ab788ad83bbd5bf08450 = L.circleMarker(
+                [50.46868, 30.3861],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_dde9a13ede2076d3ff5e432a5116abbe = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_100e6214c5a12558d99ccd820a1fb135 = $(`<div id="html_100e6214c5a12558d99ccd820a1fb135" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 03:00<br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:0ec0fc0d<hr style="margin:6px 0">           RA attacked the city with concentrated loitering munitions attack (LMs) and missiles, damaging an industrial facility and a private residence.         </div>         </div>`)[0];
+                popup_dde9a13ede2076d3ff5e432a5116abbe.setContent(html_100e6214c5a12558d99ccd820a1fb135);
+            
+        
+
+        circle_marker_a243a7f0b698ab788ad83bbd5bf08450.bindPopup(popup_dde9a13ede2076d3ff5e432a5116abbe)
+        ;
+
+        
+    
+    
+            circle_marker_a243a7f0b698ab788ad83bbd5bf08450.bindTooltip(
+                `<div>
+                     2026-05-24 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b6b4e19553a508f8bb19505dc2c9074 = L.circleMarker(
+                [50.4733, 30.51848],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_7fcffd5c146442366eb1ebf16a37f539 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_4a5fa78866154000536e8cea8f6d71ad = $(`<div id="html_4a5fa78866154000536e8cea8f6d71ad" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 <br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:11a852bb<hr style="margin:6px 0">           RA attacked the area in the raion with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility, a car dealership, apartment buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_7fcffd5c146442366eb1ebf16a37f539.setContent(html_4a5fa78866154000536e8cea8f6d71ad);
+            
+        
+
+        circle_marker_3b6b4e19553a508f8bb19505dc2c9074.bindPopup(popup_7fcffd5c146442366eb1ebf16a37f539)
+        ;
+
+        
+    
+    
+            circle_marker_3b6b4e19553a508f8bb19505dc2c9074.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58a567de05cf60f0e551083d4b8d7f0e = L.circleMarker(
+                [50.44691, 30.62262],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_f68c9e34035eb025699295d10bcf2187 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_16c034fed3fa00436080dd5de0406e0c = $(`<div id="html_16c034fed3fa00436080dd5de0406e0c" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-14 <br>           <b>Area:</b> Dniprovskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:15d376b2<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, injuring a civilian, damaging apartment buildings, garages and vehicles.         </div>         </div>`)[0];
+                popup_f68c9e34035eb025699295d10bcf2187.setContent(html_16c034fed3fa00436080dd5de0406e0c);
+            
+        
+
+        circle_marker_58a567de05cf60f0e551083d4b8d7f0e.bindPopup(popup_f68c9e34035eb025699295d10bcf2187)
+        ;
+
+        
+    
+    
+            circle_marker_58a567de05cf60f0e551083d4b8d7f0e.bindTooltip(
+                `<div>
+                     2026-05-14 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fc97fa58909a59e5ab50427ab127372 = L.circleMarker(
+                [50.43133, 30.6791],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_94471bed274998f9260c198668befe75 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_c0ab4aaa63651d0d2af6ee665c1dbffc = $(`<div id="html_c0ab4aaa63651d0d2af6ee665c1dbffc" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 <br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:23c38cd9<hr style="margin:6px 0">           RA attacked the city with concentrated loitering munitions attack (LMs) and missiles, injuring 10 civilians, damaging industrial facilities, apartment buildings, private residences, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_94471bed274998f9260c198668befe75.setContent(html_c0ab4aaa63651d0d2af6ee665c1dbffc);
+            
+        
+
+        circle_marker_5fc97fa58909a59e5ab50427ab127372.bindPopup(popup_94471bed274998f9260c198668befe75)
+        ;
+
+        
+    
+    
+            circle_marker_5fc97fa58909a59e5ab50427ab127372.bindTooltip(
+                `<div>
+                     2026-05-24 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a5f611f2377d9d7ed8afb80085bafbb = L.circleMarker(
+                [50.43473, 30.62327],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_c129c9301799e834255512dff3f6d016 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_2d6ac10084545794490096947e8521e8 = $(`<div id="html_2d6ac10084545794490096947e8521e8" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Dniprovskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:2857684f<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging apartment buildings (including the apartment of a NNGO staff member), an educational facility, vehicles, and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_c129c9301799e834255512dff3f6d016.setContent(html_2d6ac10084545794490096947e8521e8);
+            
+        
+
+        circle_marker_8a5f611f2377d9d7ed8afb80085bafbb.bindPopup(popup_c129c9301799e834255512dff3f6d016)
+        ;
+
+        
+    
+    
+            circle_marker_8a5f611f2377d9d7ed8afb80085bafbb.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a1344fde596018eb1829d64b07f34e0 = L.circleMarker(
+                [50.51334, 30.46056],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_6b2c768477e45320716fd2e7090595d4 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_210c32c3931e9daa1110617d5f7ef960 = $(`<div id="html_210c32c3931e9daa1110617d5f7ef960" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:2952ff01<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging a parking area and at least 20 vehicles.         </div>         </div>`)[0];
+                popup_6b2c768477e45320716fd2e7090595d4.setContent(html_210c32c3931e9daa1110617d5f7ef960);
+            
+        
+
+        circle_marker_0a1344fde596018eb1829d64b07f34e0.bindPopup(popup_6b2c768477e45320716fd2e7090595d4)
+        ;
+
+        
+    
+    
+            circle_marker_0a1344fde596018eb1829d64b07f34e0.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_482aacc11e17152f25bf49d80b9dbb95 = L.circleMarker(
+                [50.49275, 30.46649],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_4f03a08cb42586dfd1a99e1db2de5d19 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_16b3a10a766b7cda3bde7a52767e3b21 = $(`<div id="html_16b3a10a766b7cda3bde7a52767e3b21" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:3703de53<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility.         </div>         </div>`)[0];
+                popup_4f03a08cb42586dfd1a99e1db2de5d19.setContent(html_16b3a10a766b7cda3bde7a52767e3b21);
+            
+        
+
+        circle_marker_482aacc11e17152f25bf49d80b9dbb95.bindPopup(popup_4f03a08cb42586dfd1a99e1db2de5d19)
+        ;
+
+        
+    
+    
+            circle_marker_482aacc11e17152f25bf49d80b9dbb95.bindTooltip(
+                `<div>
+                     2026-07-06 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_feffeca1b628d918d10dc364ad53968d = L.circleMarker(
+                [50.41005, 30.61288],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_f12db5ac6197125213523d40104a262f = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_b22610efb020f92e3f6511ac1b0a9850 = $(`<div id="html_b22610efb020f92e3f6511ac1b0a9850" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:55a20e12<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, killing 11 civilians and injuring 34 others. The attack damaged at least 10 apartment buildings (including the residences of an NNGO staff member), private shops, vehicles, and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_f12db5ac6197125213523d40104a262f.setContent(html_b22610efb020f92e3f6511ac1b0a9850);
+            
+        
+
+        circle_marker_feffeca1b628d918d10dc364ad53968d.bindPopup(popup_f12db5ac6197125213523d40104a262f)
+        ;
+
+        
+    
+    
+            circle_marker_feffeca1b628d918d10dc364ad53968d.bindTooltip(
+                `<div>
+                     2026-07-06 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be87ba50927080c57d727d057d90bc16 = L.circleMarker(
+                [50.41779, 30.53097],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_b3c6b4f9aaacb3e47cc832a70db13288 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_58a89255518ed39702b2ab6b93da7f99 = $(`<div id="html_58a89255518ed39702b2ab6b93da7f99" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:679ceac9<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging apartment buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_b3c6b4f9aaacb3e47cc832a70db13288.setContent(html_58a89255518ed39702b2ab6b93da7f99);
+            
+        
+
+        circle_marker_be87ba50927080c57d727d057d90bc16.bindPopup(popup_b3c6b4f9aaacb3e47cc832a70db13288)
+        ;
+
+        
+    
+    
+            circle_marker_be87ba50927080c57d727d057d90bc16.bindTooltip(
+                `<div>
+                     2026-07-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e23dc1096fd3b056806df225d1c87f13 = L.circleMarker(
+                [50.39898, 30.49054],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_9b58fbcb2c0a1b7467725922f39c2850 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_9fda603348bd59354afbaccdf5f292d3 = $(`<div id="html_9fda603348bd59354afbaccdf5f292d3" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 <br>           <b>Area:</b> Holosiivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:6992e641<hr style="margin:6px 0">           RA attacked the area in the raion with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility, warehouses, apartment buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_9b58fbcb2c0a1b7467725922f39c2850.setContent(html_9fda603348bd59354afbaccdf5f292d3);
+            
+        
+
+        circle_marker_e23dc1096fd3b056806df225d1c87f13.bindPopup(popup_9b58fbcb2c0a1b7467725922f39c2850)
+        ;
+
+        
+    
+    
+            circle_marker_e23dc1096fd3b056806df225d1c87f13.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1aa7370da2dbfc7aa108cbb8ee21744c = L.circleMarker(
+                [50.46633, 30.51732],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_1af62c20ea2b80f5b182494330f76bee = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_5c7d96c795a37116808b27e7b1ae6493 = $(`<div id="html_5c7d96c795a37116808b27e7b1ae6493" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 03:00<br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:73dc2728<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility, apartment buildings, private shops, cafes, a church, an educational facility and a private apartment of an INGO staff member. The strikes also damaged a museum, NPU facilities, a SES building and 10 emergency vehicles.         </div>         </div>`)[0];
+                popup_1af62c20ea2b80f5b182494330f76bee.setContent(html_5c7d96c795a37116808b27e7b1ae6493);
+            
+        
+
+        circle_marker_1aa7370da2dbfc7aa108cbb8ee21744c.bindPopup(popup_1af62c20ea2b80f5b182494330f76bee)
+        ;
+
+        
+    
+    
+            circle_marker_1aa7370da2dbfc7aa108cbb8ee21744c.bindTooltip(
+                `<div>
+                     2026-05-24 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3d195deec773183db2253937f93e913 = L.circleMarker(
+                [50.46887, 30.6336],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_203b61fbddc3ea057e96443fc9597df7 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_51c429b92166eb7b0d6a659ee3c73cd0 = $(`<div id="html_51c429b92166eb7b0d6a659ee3c73cd0" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 02:00<br>           <b>Area:</b> Desnianskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:76549413<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging apartment buildings, a healthcare facility, a kindergarten and vehicles.         </div>         </div>`)[0];
+                popup_203b61fbddc3ea057e96443fc9597df7.setContent(html_51c429b92166eb7b0d6a659ee3c73cd0);
+            
+        
+
+        circle_marker_d3d195deec773183db2253937f93e913.bindPopup(popup_203b61fbddc3ea057e96443fc9597df7)
+        ;
+
+        
+    
+    
+            circle_marker_d3d195deec773183db2253937f93e913.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5bd476306dcb5d9215414d77ac7b9f5 = L.circleMarker(
+                [50.36921, 30.6075],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_e580da27948cac6085e349751451fc73 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_bbe6df96e9e3a153adfffeb1ecfa6d11 = $(`<div id="html_bbe6df96e9e3a153adfffeb1ecfa6d11" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 02:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:8289de62<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging private households.         </div>         </div>`)[0];
+                popup_e580da27948cac6085e349751451fc73.setContent(html_bbe6df96e9e3a153adfffeb1ecfa6d11);
+            
+        
+
+        circle_marker_c5bd476306dcb5d9215414d77ac7b9f5.bindPopup(popup_e580da27948cac6085e349751451fc73)
+        ;
+
+        
+    
+    
+            circle_marker_c5bd476306dcb5d9215414d77ac7b9f5.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2db1c01d7492e387524cb9dbc350cf8e = L.circleMarker(
+                [50.45652, 30.44709],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_34076104e588ed9d6d6dc8e121a2f7b6 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_1626cc1cd395f0636a525790c09b5536 = $(`<div id="html_1626cc1cd395f0636a525790c09b5536" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 02:00<br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:885f17cc<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging the Dovzhenko Film Studios, apartment buildings, vehicles, and trading pavilions.         </div>         </div>`)[0];
+                popup_34076104e588ed9d6d6dc8e121a2f7b6.setContent(html_1626cc1cd395f0636a525790c09b5536);
+            
+        
+
+        circle_marker_2db1c01d7492e387524cb9dbc350cf8e.bindPopup(popup_34076104e588ed9d6d6dc8e121a2f7b6)
+        ;
+
+        
+    
+    
+            circle_marker_2db1c01d7492e387524cb9dbc350cf8e.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a0b6351747ed5ec8e71c49e4fb11ffc = L.circleMarker(
+                [50.486282, 30.491383],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_7a1ffbf11fcb2d8914c7c3beebedbcdb = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_afa519dfd0fbab789c6915b3466d74e3 = $(`<div id="html_afa519dfd0fbab789c6915b3466d74e3" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:8da9ffcf<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility, a NNGO warehouse, and trading pavilions at the market.         </div>         </div>`)[0];
+                popup_7a1ffbf11fcb2d8914c7c3beebedbcdb.setContent(html_afa519dfd0fbab789c6915b3466d74e3);
+            
+        
+
+        circle_marker_0a0b6351747ed5ec8e71c49e4fb11ffc.bindPopup(popup_7a1ffbf11fcb2d8914c7c3beebedbcdb)
+        ;
+
+        
+    
+    
+            circle_marker_0a0b6351747ed5ec8e71c49e4fb11ffc.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a65d4b6af367a5fc22d48ab8c50ddbc = L.circleMarker(
+                [50.51846, 30.45715],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_f9560554df78fe04c5af370260a64637 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_c4c0fa738af00bbd51387ea7abc64e0f = $(`<div id="html_c4c0fa738af00bbd51387ea7abc64e0f" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:8dc217b9<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility.         </div>         </div>`)[0];
+                popup_f9560554df78fe04c5af370260a64637.setContent(html_c4c0fa738af00bbd51387ea7abc64e0f);
+            
+        
+
+        circle_marker_6a65d4b6af367a5fc22d48ab8c50ddbc.bindPopup(popup_f9560554df78fe04c5af370260a64637)
+        ;
+
+        
+    
+    
+            circle_marker_6a65d4b6af367a5fc22d48ab8c50ddbc.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d0866a996809767675ed19a928f26ed1 = L.circleMarker(
+                [50.45311, 30.45156],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_4f009c553d7976d6ae9adee6b1f5e150 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_930f1e68fc7d86789af043a984e22757 = $(`<div id="html_930f1e68fc7d86789af043a984e22757" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:9247fd5b<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging apartment buildings, the High Anti-Corruption Court (HACC) building and other civilian facilities.         </div>         </div>`)[0];
+                popup_4f009c553d7976d6ae9adee6b1f5e150.setContent(html_930f1e68fc7d86789af043a984e22757);
+            
+        
+
+        circle_marker_d0866a996809767675ed19a928f26ed1.bindPopup(popup_4f009c553d7976d6ae9adee6b1f5e150)
+        ;
+
+        
+    
+    
+            circle_marker_d0866a996809767675ed19a928f26ed1.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d41052f63d855410c28a992e69d0ea62 = L.circleMarker(
+                [50.49737, 30.47831],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_fc1b03a02ac37d8689b5fcdd07cac3a3 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_7c2a91446e90cd1004372b5337705f42 = $(`<div id="html_7c2a91446e90cd1004372b5337705f42" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:9aae9619<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging a major commercial logistics and distribution centre.         </div>         </div>`)[0];
+                popup_fc1b03a02ac37d8689b5fcdd07cac3a3.setContent(html_7c2a91446e90cd1004372b5337705f42);
+            
+        
+
+        circle_marker_d41052f63d855410c28a992e69d0ea62.bindPopup(popup_fc1b03a02ac37d8689b5fcdd07cac3a3)
+        ;
+
+        
+    
+    
+            circle_marker_d41052f63d855410c28a992e69d0ea62.bindTooltip(
+                `<div>
+                     2026-07-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d511c37b6b6de8dd4e0d2c9bffeb701 = L.circleMarker(
+                [50.44223, 30.36699],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_c2273585d98c0e18b94c9476a04504ab = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_7aa35dd90e20c01bc19687af828874a1 = $(`<div id="html_7aa35dd90e20c01bc19687af828874a1" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 02:00<br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:9bc988c5<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, damaging the government administrative facility.         </div>         </div>`)[0];
+                popup_c2273585d98c0e18b94c9476a04504ab.setContent(html_7aa35dd90e20c01bc19687af828874a1);
+            
+        
+
+        circle_marker_5d511c37b6b6de8dd4e0d2c9bffeb701.bindPopup(popup_c2273585d98c0e18b94c9476a04504ab)
+        ;
+
+        
+    
+    
+            circle_marker_5d511c37b6b6de8dd4e0d2c9bffeb701.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f7466807e816fe35720f814f2a3dbe8 = L.circleMarker(
+                [50.5068, 30.4277],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_4e55ddd04e7263fe9c4c2296c344ed15 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_153766325e3ce300cfae3f97fc93e599 = $(`<div id="html_153766325e3ce300cfae3f97fc93e599" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 02:00<br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:9e52b996<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, injuring at least 5 civilians, damaging apartment buildings, industrial facilities, office buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_4e55ddd04e7263fe9c4c2296c344ed15.setContent(html_153766325e3ce300cfae3f97fc93e599);
+            
+        
+
+        circle_marker_3f7466807e816fe35720f814f2a3dbe8.bindPopup(popup_4e55ddd04e7263fe9c4c2296c344ed15)
+        ;
+
+        
+    
+    
+            circle_marker_3f7466807e816fe35720f814f2a3dbe8.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f47b958bd0263bfa0df85cdeb5ce06e = L.circleMarker(
+                [50.45524, 30.43496],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_ab92e6e63de96f1fa117bc7002d9e622 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_3192dbccf0496ff40ae322b673d7b893 = $(`<div id="html_3192dbccf0496ff40ae322b673d7b893" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:b6c1c2d9<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_ab92e6e63de96f1fa117bc7002d9e622.setContent(html_3192dbccf0496ff40ae322b673d7b893);
+            
+        
+
+        circle_marker_6f47b958bd0263bfa0df85cdeb5ce06e.bindPopup(popup_ab92e6e63de96f1fa117bc7002d9e622)
+        ;
+
+        
+    
+    
+            circle_marker_6f47b958bd0263bfa0df85cdeb5ce06e.bindTooltip(
+                `<div>
+                     2026-07-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7222d283bbd480aeb4b38fd6657d8487 = L.circleMarker(
+                [50.47684, 30.53053],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_0fb9e9e4e197243666f4d23bf4d4a023 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_f337918402249c4fa324b3b31938e7c2 = $(`<div id="html_f337918402249c4fa324b3b31938e7c2" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:b8aef84b<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility.         </div>         </div>`)[0];
+                popup_0fb9e9e4e197243666f4d23bf4d4a023.setContent(html_f337918402249c4fa324b3b31938e7c2);
+            
+        
+
+        circle_marker_7222d283bbd480aeb4b38fd6657d8487.bindPopup(popup_0fb9e9e4e197243666f4d23bf4d4a023)
+        ;
+
+        
+    
+    
+            circle_marker_7222d283bbd480aeb4b38fd6657d8487.bindTooltip(
+                `<div>
+                     2026-07-06 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa560aa988232872b4205ba6f9039a2f = L.circleMarker(
+                [50.50642, 30.42829],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_186877463e9118f9940c6b1a243e0349 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_4d96c27ba7b6b0beec0e523e37ef26f4 = $(`<div id="html_4d96c27ba7b6b0beec0e523e37ef26f4" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:ba71805d<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, killing at least 5 civilians, injuring 30 civilians, damaging apartment buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_186877463e9118f9940c6b1a243e0349.setContent(html_4d96c27ba7b6b0beec0e523e37ef26f4);
+            
+        
+
+        circle_marker_fa560aa988232872b4205ba6f9039a2f.bindPopup(popup_186877463e9118f9940c6b1a243e0349)
+        ;
+
+        
+    
+    
+            circle_marker_fa560aa988232872b4205ba6f9039a2f.bindTooltip(
+                `<div>
+                     2026-07-06 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63663ff33091c25165b899cf8b03d4a2 = L.circleMarker(
+                [50.4645, 30.46356],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_c109dcebfb183db425339854712b3ddd = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_11d0b9b6d7ae40a6512736b88dfa618d = $(`<div id="html_11d0b9b6d7ae40a6512736b88dfa618d" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:c9036834<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, killing 6 civilians, injuring 74 civilians, damaging the defence-industrial facility, apartment buildings, office buildings, a healthcare facility, and vehicles.         </div>         </div>`)[0];
+                popup_c109dcebfb183db425339854712b3ddd.setContent(html_11d0b9b6d7ae40a6512736b88dfa618d);
+            
+        
+
+        circle_marker_63663ff33091c25165b899cf8b03d4a2.bindPopup(popup_c109dcebfb183db425339854712b3ddd)
+        ;
+
+        
+    
+    
+            circle_marker_63663ff33091c25165b899cf8b03d4a2.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1c78e6e240e25c7b3af737a7ac41765 = L.circleMarker(
+                [50.45905, 30.40176],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_ab2c1d87f47663dfd1f4bc2face5635c = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_dbdda1427f1f43d5538d5fe5f852e35e = $(`<div id="html_dbdda1427f1f43d5538d5fe5f852e35e" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 03:00<br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:cf392fee<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, injuring at least 7 civilians, damaging apartment buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_ab2c1d87f47663dfd1f4bc2face5635c.setContent(html_dbdda1427f1f43d5538d5fe5f852e35e);
+            
+        
+
+        circle_marker_b1c78e6e240e25c7b3af737a7ac41765.bindPopup(popup_ab2c1d87f47663dfd1f4bc2face5635c)
+        ;
+
+        
+    
+    
+            circle_marker_b1c78e6e240e25c7b3af737a7ac41765.bindTooltip(
+                `<div>
+                     2026-07-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19a00424258395194f8d94e13a6aff4e = L.circleMarker(
+                [50.36434, 30.46454],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_2655f1ce551be8ea6158013ab0febb83 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_5875d8015b77953306301cc88d72fb65 = $(`<div id="html_5875d8015b77953306301cc88d72fb65" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 <br>           <b>Area:</b> Holosiivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:d121966d<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, damaging a healthcare facility, apartment buildings, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_2655f1ce551be8ea6158013ab0febb83.setContent(html_5875d8015b77953306301cc88d72fb65);
+            
+        
+
+        circle_marker_19a00424258395194f8d94e13a6aff4e.bindPopup(popup_2655f1ce551be8ea6158013ab0febb83)
+        ;
+
+        
+    
+    
+            circle_marker_19a00424258395194f8d94e13a6aff4e.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a0b041d17444ed75068df9d3c5c74cc = L.circleMarker(
+                [50.40703, 30.52155],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_0d4ed255b1fafcad969acd40ba4075b8 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_dd5f2e496be5ffe202c4ed741db1fb28 = $(`<div id="html_dd5f2e496be5ffe202c4ed741db1fb28" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Holosiivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:d3c020c7<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging an industrial facility.         </div>         </div>`)[0];
+                popup_0d4ed255b1fafcad969acd40ba4075b8.setContent(html_dd5f2e496be5ffe202c4ed741db1fb28);
+            
+        
+
+        circle_marker_6a0b041d17444ed75068df9d3c5c74cc.bindPopup(popup_0d4ed255b1fafcad969acd40ba4075b8)
+        ;
+
+        
+    
+    
+            circle_marker_6a0b041d17444ed75068df9d3c5c74cc.bindTooltip(
+                `<div>
+                     2026-07-06 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b27af0d37f245593a1f96d156a2b8b65 = L.circleMarker(
+                [50.41093, 30.47389],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_7d1485c9a3d0136c8b58011518cab6b7 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_8a456ba49b0834b225ed61e523b298c5 = $(`<div id="html_8a456ba49b0834b225ed61e523b298c5" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 <br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:e2247023<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, damaging apartment buildings.         </div>         </div>`)[0];
+                popup_7d1485c9a3d0136c8b58011518cab6b7.setContent(html_8a456ba49b0834b225ed61e523b298c5);
+            
+        
+
+        circle_marker_b27af0d37f245593a1f96d156a2b8b65.bindPopup(popup_7d1485c9a3d0136c8b58011518cab6b7)
+        ;
+
+        
+    
+    
+            circle_marker_b27af0d37f245593a1f96d156a2b8b65.bindTooltip(
+                `<div>
+                     2026-06-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b85cad876f315d9d6be70237038b67f2 = L.circleMarker(
+                [50.45987, 30.46045],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_0291d64f2d63638ea38c4fb79c67f551 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_3b22ec02843ab331b2e84bfeb83b53f9 = $(`<div id="html_3b22ec02843ab331b2e84bfeb83b53f9" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:e4598954<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, killing a civilian, injuring 5 medical workers, damaging an industrial facility, offices, a healthcare facility, an educational facility, zoo premises, and vehicles.         </div>         </div>`)[0];
+                popup_0291d64f2d63638ea38c4fb79c67f551.setContent(html_3b22ec02843ab331b2e84bfeb83b53f9);
+            
+        
+
+        circle_marker_b85cad876f315d9d6be70237038b67f2.bindPopup(popup_0291d64f2d63638ea38c4fb79c67f551)
+        ;
+
+        
+    
+    
+            circle_marker_b85cad876f315d9d6be70237038b67f2.bindTooltip(
+                `<div>
+                     2026-07-02 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7b1fb7bd64176bac3d4b85a629ae840 = L.circleMarker(
+                [50.40321, 30.65522],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_ce8bdf5bfc026e1d3b0d07269abfaec5 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_1eff633a6779d990053e83bbabd0b887 = $(`<div id="html_1eff633a6779d990053e83bbabd0b887" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-14 04:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:e8f37206<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, killing at least 24 civilians, including 3 children, injuring at least 48 civilians, including 2 children, damaging apartment buildings, a shopping mall, a petrol station and vehicles.         </div>         </div>`)[0];
+                popup_ce8bdf5bfc026e1d3b0d07269abfaec5.setContent(html_1eff633a6779d990053e83bbabd0b887);
+            
+        
+
+        circle_marker_a7b1fb7bd64176bac3d4b85a629ae840.bindPopup(popup_ce8bdf5bfc026e1d3b0d07269abfaec5)
+        ;
+
+        
+    
+    
+            circle_marker_a7b1fb7bd64176bac3d4b85a629ae840.bindTooltip(
+                `<div>
+                     2026-05-14 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5905c01c1a4c021ea55e74fa3e1cc21f = L.circleMarker(
+                [50.40942, 30.61994],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a);
+        
+    
+        var popup_30280cc7eaf405e8a8551af5abed7f75 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_39a6c1fcdd545c9775eeb7162cc7f127 = $(`<div id="html_39a6c1fcdd545c9775eeb7162cc7f127" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> CO4: All other combinations<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:f32ec139<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM) and missiles, damaging a shopping mall, apartment buildings and vehicles.         </div>         </div>`)[0];
+                popup_30280cc7eaf405e8a8551af5abed7f75.setContent(html_39a6c1fcdd545c9775eeb7162cc7f127);
+            
+        
+
+        circle_marker_5905c01c1a4c021ea55e74fa3e1cc21f.bindPopup(popup_30280cc7eaf405e8a8551af5abed7f75)
+        ;
+
+        
+    
+    
+            circle_marker_5905c01c1a4c021ea55e74fa3e1cc21f.bindTooltip(
+                `<div>
+                     2026-06-15 — CO4: All other combinations
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_b1ade410e8c4a4afc0b0d49a70bfb25a.addTo(feature_group_ff6d725edcd08afab61bf55d54241a83);
+        
+    
+            var feature_group_77d7f6ff6c454982a1f13e983234762a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_949dcee21f0ff621a71772331eaa523c = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_4f09cef91a63cc225645a2a3dd0f4759 = L.circleMarker(
+                [50.423737, 30.452692],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_d4b08b181f1eceba71c2edc65c8a7198 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_bd1b77a3262b8c1e53c1bda84f78652a = $(`<div id="html_bd1b77a3262b8c1e53c1bda84f78652a" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 <br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:05d9537b<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), killing a civilian, injuring 10 civilians, damaging apartment buildings and vehicles.         </div>         </div>`)[0];
+                popup_d4b08b181f1eceba71c2edc65c8a7198.setContent(html_bd1b77a3262b8c1e53c1bda84f78652a);
+            
+        
+
+        circle_marker_4f09cef91a63cc225645a2a3dd0f4759.bindPopup(popup_d4b08b181f1eceba71c2edc65c8a7198)
+        ;
+
+        
+    
+    
+            circle_marker_4f09cef91a63cc225645a2a3dd0f4759.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ccd8929db0130ff55eea7a82648aa23 = L.circleMarker(
+                [50.47228, 30.350418],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_0aad58685ad1ebc08e062636c9c5c84e = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_a68343e3c2eb3c012d31825a680e4d0a = $(`<div id="html_a68343e3c2eb3c012d31825a680e4d0a" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 04:00<br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:0986dad2<hr style="margin:6px 0">           RA targeted the area in the city with loitering munitions (LM), damaging a major retail complex.         </div>         </div>`)[0];
+                popup_0aad58685ad1ebc08e062636c9c5c84e.setContent(html_a68343e3c2eb3c012d31825a680e4d0a);
+            
+        
+
+        circle_marker_4ccd8929db0130ff55eea7a82648aa23.bindPopup(popup_0aad58685ad1ebc08e062636c9c5c84e)
+        ;
+
+        
+    
+    
+            circle_marker_4ccd8929db0130ff55eea7a82648aa23.bindTooltip(
+                `<div>
+                     2026-07-02 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cab07a0d7c22749f372e203a9a83f843 = L.circleMarker(
+                [50.5016, 30.42296],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_8fb05c467d5cc85d688469a886d5b639 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_1097e8bfb707beee0cb001bced4c2b8f = $(`<div id="html_1097e8bfb707beee0cb001bced4c2b8f" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:311b9967<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging apartment buildings.         </div>         </div>`)[0];
+                popup_8fb05c467d5cc85d688469a886d5b639.setContent(html_1097e8bfb707beee0cb001bced4c2b8f);
+            
+        
+
+        circle_marker_cab07a0d7c22749f372e203a9a83f843.bindPopup(popup_8fb05c467d5cc85d688469a886d5b639)
+        ;
+
+        
+    
+    
+            circle_marker_cab07a0d7c22749f372e203a9a83f843.bindTooltip(
+                `<div>
+                     2026-07-06 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5447f358f1d636c68ccb909c0addc34 = L.circleMarker(
+                [50.42734, 30.5259],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_15fcdad833dd285b4b5ce368fa8fa6ac = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_4637f8aa8f937978d2dc93af523a872c = $(`<div id="html_4637f8aa8f937978d2dc93af523a872c" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 02:00<br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:33ba111e<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging apartment buildings.         </div>         </div>`)[0];
+                popup_15fcdad833dd285b4b5ce368fa8fa6ac.setContent(html_4637f8aa8f937978d2dc93af523a872c);
+            
+        
+
+        circle_marker_b5447f358f1d636c68ccb909c0addc34.bindPopup(popup_15fcdad833dd285b4b5ce368fa8fa6ac)
+        ;
+
+        
+    
+    
+            circle_marker_b5447f358f1d636c68ccb909c0addc34.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_451e61cdd11c4ffdbca35cc957981aa8 = L.circleMarker(
+                [50.37866, 30.47716],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_943506b1661782aad3d4cac97a88ba82 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_bec5ed0512a7040759296823e4c811dd = $(`<div id="html_bec5ed0512a7040759296823e4c811dd" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Holosiivskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:37759983<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging premises at the Expocenter of Ukraine (VDNG).         </div>         </div>`)[0];
+                popup_943506b1661782aad3d4cac97a88ba82.setContent(html_bec5ed0512a7040759296823e4c811dd);
+            
+        
+
+        circle_marker_451e61cdd11c4ffdbca35cc957981aa8.bindPopup(popup_943506b1661782aad3d4cac97a88ba82)
+        ;
+
+        
+    
+    
+            circle_marker_451e61cdd11c4ffdbca35cc957981aa8.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d3e373ef245612a0ef01fb2604b1345 = L.circleMarker(
+                [50.43519, 30.55745],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_2802a263742aa94330fe889d49a6056f = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_b7f4c5ac70771764c29570cdf0125419 = $(`<div id="html_b7f4c5ac70771764c29570cdf0125419" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 <br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:3d8c4234<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging the Kyiv Pechersk Lavra monastery complex, the Mystetskyi Arsenal cultural complex and other civilian facilities.         </div>         </div>`)[0];
+                popup_2802a263742aa94330fe889d49a6056f.setContent(html_b7f4c5ac70771764c29570cdf0125419);
+            
+        
+
+        circle_marker_1d3e373ef245612a0ef01fb2604b1345.bindPopup(popup_2802a263742aa94330fe889d49a6056f)
+        ;
+
+        
+    
+    
+            circle_marker_1d3e373ef245612a0ef01fb2604b1345.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0ccf9dde8e95e1cead99243741d6bda = L.circleMarker(
+                [50.44291, 30.5186],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_a2c091f42dc4938e4b7d30bc7994d907 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_163d5b7e04e178ee39068fda5ee8d113 = $(`<div id="html_163d5b7e04e178ee39068fda5ee8d113" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:46351de6<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging a hotel.         </div>         </div>`)[0];
+                popup_a2c091f42dc4938e4b7d30bc7994d907.setContent(html_163d5b7e04e178ee39068fda5ee8d113);
+            
+        
+
+        circle_marker_f0ccf9dde8e95e1cead99243741d6bda.bindPopup(popup_a2c091f42dc4938e4b7d30bc7994d907)
+        ;
+
+        
+    
+    
+            circle_marker_f0ccf9dde8e95e1cead99243741d6bda.bindTooltip(
+                `<div>
+                     2026-07-02 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d0f1dd70d34c71969b1c02d5b88446af = L.circleMarker(
+                [50.45223, 30.65034],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_6e93c319d1d303502a947207cd9bbf47 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_da282e1969db6f6f74eab6472ec05265 = $(`<div id="html_da282e1969db6f6f74eab6472ec05265" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 03:00<br>           <b>Area:</b> Desnianskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:59f82203<hr style="margin:6px 0">           RA attacked the city with concentrated loitering munitions attack (LMs), damaging 2 shopping malls and a warehouse.         </div>         </div>`)[0];
+                popup_6e93c319d1d303502a947207cd9bbf47.setContent(html_da282e1969db6f6f74eab6472ec05265);
+            
+        
+
+        circle_marker_d0f1dd70d34c71969b1c02d5b88446af.bindPopup(popup_6e93c319d1d303502a947207cd9bbf47)
+        ;
+
+        
+    
+    
+            circle_marker_d0f1dd70d34c71969b1c02d5b88446af.bindTooltip(
+                `<div>
+                     2026-05-24 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aaa9401c4a8cc346703724754dae38ae = L.circleMarker(
+                [50.493134, 30.523975],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_e21a58fd8c85ec7dea6a97df632204b7 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_d1411c8fce77c96db240f0a4ed6663ec = $(`<div id="html_d1411c8fce77c96db240f0a4ed6663ec" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-12 03:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Attempted<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:5f355c2a<hr style="margin:6px 0">           RA attacked the city with loitering munitions (LM), which were intercepted. Falling debris damaged an apartment building.         </div>         </div>`)[0];
+                popup_e21a58fd8c85ec7dea6a97df632204b7.setContent(html_d1411c8fce77c96db240f0a4ed6663ec);
+            
+        
+
+        circle_marker_aaa9401c4a8cc346703724754dae38ae.bindPopup(popup_e21a58fd8c85ec7dea6a97df632204b7)
+        ;
+
+        
+    
+    
+            circle_marker_aaa9401c4a8cc346703724754dae38ae.bindTooltip(
+                `<div>
+                     2026-05-12 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14eb8d65f52b9d912d96d7c3066e0d71 = L.circleMarker(
+                [50.49109, 30.41648],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_11de8cd71ea5f45d3f072262d165bcbb = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_79136086c8a1f650270c3a0a667d0a8a = $(`<div id="html_79136086c8a1f650270c3a0a667d0a8a" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Podilskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:659096c5<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging an apartment building and vehicles.         </div>         </div>`)[0];
+                popup_11de8cd71ea5f45d3f072262d165bcbb.setContent(html_79136086c8a1f650270c3a0a667d0a8a);
+            
+        
+
+        circle_marker_14eb8d65f52b9d912d96d7c3066e0d71.bindPopup(popup_11de8cd71ea5f45d3f072262d165bcbb)
+        ;
+
+        
+    
+    
+            circle_marker_14eb8d65f52b9d912d96d7c3066e0d71.bindTooltip(
+                `<div>
+                     2026-07-02 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d551952392c5811030cbd36ceccde611 = L.circleMarker(
+                [50.39993, 30.51395],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_91f77bd5ffc6a7463fb0bd77e87c4367 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_d12ca5a099e38e90e038b047399d1d13 = $(`<div id="html_d12ca5a099e38e90e038b047399d1d13" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Holosiivskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:666d61af<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging an apartment building and vehicles.         </div>         </div>`)[0];
+                popup_91f77bd5ffc6a7463fb0bd77e87c4367.setContent(html_d12ca5a099e38e90e038b047399d1d13);
+            
+        
+
+        circle_marker_d551952392c5811030cbd36ceccde611.bindPopup(popup_91f77bd5ffc6a7463fb0bd77e87c4367)
+        ;
+
+        
+    
+    
+            circle_marker_d551952392c5811030cbd36ceccde611.bindTooltip(
+                `<div>
+                     2026-07-02 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d4cc35c70a1f1a342261cab58549d3f = L.circleMarker(
+                [50.44453, 30.43656],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_b7c256491f8b6981f7e0303e211b6e1a = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_82e4bdeb6522545f07de68450deca81c = $(`<div id="html_82e4bdeb6522545f07de68450deca81c" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-04-28 14:00<br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:73a84e32<hr style="margin:6px 0">           RA attacked the city with loitering munitions (LM), injuring 2 civilians, damaging apartment buildings and vehicles.         </div>         </div>`)[0];
+                popup_b7c256491f8b6981f7e0303e211b6e1a.setContent(html_82e4bdeb6522545f07de68450deca81c);
+            
+        
+
+        circle_marker_5d4cc35c70a1f1a342261cab58549d3f.bindPopup(popup_b7c256491f8b6981f7e0303e211b6e1a)
+        ;
+
+        
+    
+    
+            circle_marker_5d4cc35c70a1f1a342261cab58549d3f.bindTooltip(
+                `<div>
+                     2026-04-28 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b88f8ec6044a6824783b150e846358e = L.circleMarker(
+                [50.43364, 30.54473],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_d4508b92489f6243ed31183d1912cc9a = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_6b5c4a536e7bef417e789a14d63d9f45 = $(`<div id="html_6b5c4a536e7bef417e789a14d63d9f45" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:797d51b4<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging a business centre.         </div>         </div>`)[0];
+                popup_d4508b92489f6243ed31183d1912cc9a.setContent(html_6b5c4a536e7bef417e789a14d63d9f45);
+            
+        
+
+        circle_marker_0b88f8ec6044a6824783b150e846358e.bindPopup(popup_d4508b92489f6243ed31183d1912cc9a)
+        ;
+
+        
+    
+    
+            circle_marker_0b88f8ec6044a6824783b150e846358e.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e8d1827c92ee6b28b9b57fdc4634771 = L.circleMarker(
+                [50.4536, 30.49293],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_1ff4d60173a5d5f3e365d494ff9d95de = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_baeca5aafdc567fc77cca4460ecefeda = $(`<div id="html_baeca5aafdc567fc77cca4460ecefeda" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:80887f5d<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging an apartment building.         </div>         </div>`)[0];
+                popup_1ff4d60173a5d5f3e365d494ff9d95de.setContent(html_baeca5aafdc567fc77cca4460ecefeda);
+            
+        
+
+        circle_marker_7e8d1827c92ee6b28b9b57fdc4634771.bindPopup(popup_1ff4d60173a5d5f3e365d494ff9d95de)
+        ;
+
+        
+    
+    
+            circle_marker_7e8d1827c92ee6b28b9b57fdc4634771.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_761b41a4611bc297e0ae6800483247d6 = L.circleMarker(
+                [50.5116, 30.45592],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_71bd171d59073588c55cc6e06cb0a856 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_3ee51fa31e0bcf9f36692716225a502e = $(`<div id="html_3ee51fa31e0bcf9f36692716225a502e" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 03:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:8924dca4<hr style="margin:6px 0">           RA attacked the city with concentrated loitering munitions attack (LMs), damaging 2 apartment buildings and an outbuilding.         </div>         </div>`)[0];
+                popup_71bd171d59073588c55cc6e06cb0a856.setContent(html_3ee51fa31e0bcf9f36692716225a502e);
+            
+        
+
+        circle_marker_761b41a4611bc297e0ae6800483247d6.bindPopup(popup_71bd171d59073588c55cc6e06cb0a856)
+        ;
+
+        
+    
+    
+            circle_marker_761b41a4611bc297e0ae6800483247d6.bindTooltip(
+                `<div>
+                     2026-05-24 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb288ca04618a0ab0c99f0d5c02445a9 = L.circleMarker(
+                [50.43953, 30.447668],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_5243446d4ea03846d46a52ce1d4d9beb = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_5c63c2da6714db76a11ca4c9e67ffc0a = $(`<div id="html_5c63c2da6714db76a11ca4c9e67ffc0a" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 04:00<br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:8e9516d3<hr style="margin:6px 0">           RA attacked the city with concentrated loitering munitions attack (LMs), damaging at least 2 apartment buildings and a private residence.         </div>         </div>`)[0];
+                popup_5243446d4ea03846d46a52ce1d4d9beb.setContent(html_5c63c2da6714db76a11ca4c9e67ffc0a);
+            
+        
+
+        circle_marker_eb288ca04618a0ab0c99f0d5c02445a9.bindPopup(popup_5243446d4ea03846d46a52ce1d4d9beb)
+        ;
+
+        
+    
+    
+            circle_marker_eb288ca04618a0ab0c99f0d5c02445a9.bindTooltip(
+                `<div>
+                     2026-05-24 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_557e5692ddd333bbd42bab997cd076b7 = L.circleMarker(
+                [50.503754, 30.616102],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_cdc40bcfd55e027a2330e73f1e263960 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_6d2fa1d98f748809ddb1c9a70f4f12e2 = $(`<div id="html_6d2fa1d98f748809ddb1c9a70f4f12e2" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-08 12:00<br>           <b>Area:</b> Desnianskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:939d1816<hr style="margin:6px 0">           RA targeted the area in the city with loitering munitions (LM), killing 3 civilians, injuring 8 civilians, damaging a natural gas compressor station and a market.         </div>         </div>`)[0];
+                popup_cdc40bcfd55e027a2330e73f1e263960.setContent(html_6d2fa1d98f748809ddb1c9a70f4f12e2);
+            
+        
+
+        circle_marker_557e5692ddd333bbd42bab997cd076b7.bindPopup(popup_cdc40bcfd55e027a2330e73f1e263960)
+        ;
+
+        
+    
+    
+            circle_marker_557e5692ddd333bbd42bab997cd076b7.bindTooltip(
+                `<div>
+                     2026-07-08 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ee09a850a94ed45e20a13c2aad69e96 = L.circleMarker(
+                [50.46175, 30.463701],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_6ead6022032c7746f5f5933d85e25834 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_8bf577bb3d587b7db8f51014123591a2 = $(`<div id="html_8bf577bb3d587b7db8f51014123591a2" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-04-28 14:00<br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:9bf8046a<hr style="margin:6px 0">           RA attacked the city with loitering munitions (LM), damaging an apartment building.         </div>         </div>`)[0];
+                popup_6ead6022032c7746f5f5933d85e25834.setContent(html_8bf577bb3d587b7db8f51014123591a2);
+            
+        
+
+        circle_marker_9ee09a850a94ed45e20a13c2aad69e96.bindPopup(popup_6ead6022032c7746f5f5933d85e25834)
+        ;
+
+        
+    
+    
+            circle_marker_9ee09a850a94ed45e20a13c2aad69e96.bindTooltip(
+                `<div>
+                     2026-04-28 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c325b322947f442e9350b1662043c622 = L.circleMarker(
+                [50.42628, 30.67804],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_b36b1c19af868f1496db17ab83f008a4 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_1ef76974cf494f7066b05eedc34dff7b = $(`<div id="html_1ef76974cf494f7066b05eedc34dff7b" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 03:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Attempted<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:a6b9a1a8<hr style="margin:6px 0">           RA targeted the area in the city with loitering munitions (LM), which were intercepted. Falling debris damaged a petrol station and a military recruitment centre.         </div>         </div>`)[0];
+                popup_b36b1c19af868f1496db17ab83f008a4.setContent(html_1ef76974cf494f7066b05eedc34dff7b);
+            
+        
+
+        circle_marker_c325b322947f442e9350b1662043c622.bindPopup(popup_b36b1c19af868f1496db17ab83f008a4)
+        ;
+
+        
+    
+    
+            circle_marker_c325b322947f442e9350b1662043c622.bindTooltip(
+                `<div>
+                     2026-06-02 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9534019dc394caeeb6eabcd8116edaae = L.circleMarker(
+                [50.423737, 30.452692],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_3117922502130585a00b0e3aa2146a14 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_0cfadb3ec83bb3a59c892316050815b7 = $(`<div id="html_0cfadb3ec83bb3a59c892316050815b7" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-14 <br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:bc18bfeb<hr style="margin:6px 0">           RA attacked the city with a concentrated loitering munitions attack (LM) and missiles, damaging a vehicle.         </div>         </div>`)[0];
+                popup_3117922502130585a00b0e3aa2146a14.setContent(html_0cfadb3ec83bb3a59c892316050815b7);
+            
+        
+
+        circle_marker_9534019dc394caeeb6eabcd8116edaae.bindPopup(popup_3117922502130585a00b0e3aa2146a14)
+        ;
+
+        
+    
+    
+            circle_marker_9534019dc394caeeb6eabcd8116edaae.bindTooltip(
+                `<div>
+                     2026-05-14 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff7c332f4710b32321b5ce050bcae052 = L.circleMarker(
+                [50.49962, 30.49874],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_2a9d0096fb5ed015440ba92770c8ab9a = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_3c52b76be89b1998e0bb91671319ddd6 = $(`<div id="html_3c52b76be89b1998e0bb91671319ddd6" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-15 03:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:bcbd7c33<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), killing 4 civilians, injuring at least 25 civilians, damaging apartment buildings and vehicles.         </div>         </div>`)[0];
+                popup_2a9d0096fb5ed015440ba92770c8ab9a.setContent(html_3c52b76be89b1998e0bb91671319ddd6);
+            
+        
+
+        circle_marker_ff7c332f4710b32321b5ce050bcae052.bindPopup(popup_2a9d0096fb5ed015440ba92770c8ab9a)
+        ;
+
+        
+    
+    
+            circle_marker_ff7c332f4710b32321b5ce050bcae052.bindTooltip(
+                `<div>
+                     2026-06-15 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_baeba7fb2eb7e2a7870628f1773ce816 = L.circleMarker(
+                [50.42484, 30.5317],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_9c4f981ae930c0c1f041a7c055fd066c = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_93df3f9e59e24e800ed6c22b67149b1c = $(`<div id="html_93df3f9e59e24e800ed6c22b67149b1c" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Attempted<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:e3cd94cb<hr style="margin:6px 0">           RA targeted the area in the city with loitering munitions, which were intercepted. The blast wave damaged an educational facility and apartment buildings.         </div>         </div>`)[0];
+                popup_9c4f981ae930c0c1f041a7c055fd066c.setContent(html_93df3f9e59e24e800ed6c22b67149b1c);
+            
+        
+
+        circle_marker_baeba7fb2eb7e2a7870628f1773ce816.bindPopup(popup_9c4f981ae930c0c1f041a7c055fd066c)
+        ;
+
+        
+    
+    
+            circle_marker_baeba7fb2eb7e2a7870628f1773ce816.bindTooltip(
+                `<div>
+                     2026-07-06 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b30d951aa139dc8a6bbe2a2c41504c91 = L.circleMarker(
+                [50.4447, 30.51058],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_046d62c641cb64bca894e2fad37d705a = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_20bc879fa75babc02f9a582a44cbb32e = $(`<div id="html_20bc879fa75babc02f9a582a44cbb32e" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-02 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:e5452ff6<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging a commercial data centre and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_046d62c641cb64bca894e2fad37d705a.setContent(html_20bc879fa75babc02f9a582a44cbb32e);
+            
+        
+
+        circle_marker_b30d951aa139dc8a6bbe2a2c41504c91.bindPopup(popup_046d62c641cb64bca894e2fad37d705a)
+        ;
+
+        
+    
+    
+            circle_marker_b30d951aa139dc8a6bbe2a2c41504c91.bindTooltip(
+                `<div>
+                     2026-07-02 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d58c7472ff74e5c030e52ddd0d47a485 = L.circleMarker(
+                [50.39565, 30.6063],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_949dcee21f0ff621a71772331eaa523c);
+        
+    
+        var popup_a99eaf0f5c5b297c73aa9f6140356791 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_104b0a63620827188ea66aae7135b871 = $(`<div id="html_104b0a63620827188ea66aae7135b871" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-06 <br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Drone<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:ffc151e5<hr style="margin:6px 0">           RA targeted the area in the city with a concentrated loitering munitions attack (LM), damaging apartment buildings and vehicles.         </div>         </div>`)[0];
+                popup_a99eaf0f5c5b297c73aa9f6140356791.setContent(html_104b0a63620827188ea66aae7135b871);
+            
+        
+
+        circle_marker_d58c7472ff74e5c030e52ddd0d47a485.bindPopup(popup_a99eaf0f5c5b297c73aa9f6140356791)
+        ;
+
+        
+    
+    
+            circle_marker_d58c7472ff74e5c030e52ddd0d47a485.bindTooltip(
+                `<div>
+                     2026-07-06 — Drone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_949dcee21f0ff621a71772331eaa523c.addTo(feature_group_77d7f6ff6c454982a1f13e983234762a);
+        
+    
+            var feature_group_a7005d124d16ae3877ed952632306aa5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_cc841bc61343628f28bc7c859682ab75 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e3bddde0628e990d83416a1704f54973 = L.circleMarker(
+                [50.49211, 30.482332],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_cc841bc61343628f28bc7c859682ab75);
+        
+    
+        var popup_b64801843da486bb1af3a5c79eb9979d = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_fabf8207287f36e1f8cfed47d9cc5cad = $(`<div id="html_fabf8207287f36e1f8cfed47d9cc5cad" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-05 08:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> Other<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Unknown Actor<br>           <b>Incident ID:</b> ukr:25b4551d<hr style="margin:6px 0">           An unidentified explosive device detonated inside a parcel at a postal sorting centre, killing a male employee and injuring 2 others.         </div>         </div>`)[0];
+                popup_b64801843da486bb1af3a5c79eb9979d.setContent(html_fabf8207287f36e1f8cfed47d9cc5cad);
+            
+        
+
+        circle_marker_e3bddde0628e990d83416a1704f54973.bindPopup(popup_b64801843da486bb1af3a5c79eb9979d)
+        ;
+
+        
+    
+    
+            circle_marker_e3bddde0628e990d83416a1704f54973.bindTooltip(
+                `<div>
+                     2026-06-05 — Other
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_cc841bc61343628f28bc7c859682ab75.addTo(feature_group_a7005d124d16ae3877ed952632306aa5);
+        
+    
+            var feature_group_b913caaf5fdc0ac74edcde5e5e5c5adf = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_46ad0522b69528285b5326c054b1bef3 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b9cf89929f66d549de826db7dc0995c1 = L.circleMarker(
+                [50.419304, 30.655115],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_1eab4beac49ddef601dc978bf81f4a7f = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_059369e6803bc21ff98c7522ad4e0af8 = $(`<div id="html_059369e6803bc21ff98c7522ad4e0af8" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-11 03:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:10a2bdc2<hr style="margin:6px 0">           RA targeted the area in the city with ballistic missiles, damaging apartment buildings, commercial facilities and vehicles.         </div>         </div>`)[0];
+                popup_1eab4beac49ddef601dc978bf81f4a7f.setContent(html_059369e6803bc21ff98c7522ad4e0af8);
+            
+        
+
+        circle_marker_b9cf89929f66d549de826db7dc0995c1.bindPopup(popup_1eab4beac49ddef601dc978bf81f4a7f)
+        ;
+
+        
+    
+    
+            circle_marker_b9cf89929f66d549de826db7dc0995c1.bindTooltip(
+                `<div>
+                     2026-07-11 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d55d5e23311b8f3ed3c05bfa1721cd9d = L.circleMarker(
+                [50.42718, 30.6789],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_f96afeba5b9b2eaef1454687b7282fd2 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_fa08e6df33b7df324bcdf1ad4e61f917 = $(`<div id="html_fa08e6df33b7df324bcdf1ad4e61f917" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-28 03:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:12ca3fa1<hr style="margin:6px 0">           RA attacked the city with 6 ballistic and 2 hypersonic cruise missiles, injuring 2 civilians, damaging a vehicle repair station, a garage, a vehicle and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_f96afeba5b9b2eaef1454687b7282fd2.setContent(html_fa08e6df33b7df324bcdf1ad4e61f917);
+            
+        
+
+        circle_marker_d55d5e23311b8f3ed3c05bfa1721cd9d.bindPopup(popup_f96afeba5b9b2eaef1454687b7282fd2)
+        ;
+
+        
+    
+    
+            circle_marker_d55d5e23311b8f3ed3c05bfa1721cd9d.bindTooltip(
+                `<div>
+                     2026-06-28 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3fd6ba5d503226c1e072530f89a47b8 = L.circleMarker(
+                [50.46177, 30.48235],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_cb12b1066342d18b3cac6506037ba875 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_b0524613164d7275975063d75587e27c = $(`<div id="html_b0524613164d7275975063d75587e27c" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 02:00<br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:384b64e4<hr style="margin:6px 0">           RA targeted the area in the city with missiles, damaging the defence-industrial facility, a metro station, the State Tax Service building, commercial properties (a market, a shopping mall), apartment buildings and vehicles.         </div>         </div>`)[0];
+                popup_cb12b1066342d18b3cac6506037ba875.setContent(html_b0524613164d7275975063d75587e27c);
+            
+        
+
+        circle_marker_e3fd6ba5d503226c1e072530f89a47b8.bindPopup(popup_cb12b1066342d18b3cac6506037ba875)
+        ;
+
+        
+    
+    
+            circle_marker_e3fd6ba5d503226c1e072530f89a47b8.bindTooltip(
+                `<div>
+                     2026-05-24 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b64ab9cab81e31761b7095b55345ba14 = L.circleMarker(
+                [50.41541, 30.70039],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_0e3106c5443e748cc3d9fbeac4ff1b75 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_c7515220f3f0194c3ef69d05699dcec3 = $(`<div id="html_c7515220f3f0194c3ef69d05699dcec3" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-25 21:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Attempted<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:3a547f9b<hr style="margin:6px 0">           RA attacked the city with ballistic missiles, which were intercepted. Falling debris injured 2 civilians and damaged warehouses.         </div>         </div>`)[0];
+                popup_0e3106c5443e748cc3d9fbeac4ff1b75.setContent(html_c7515220f3f0194c3ef69d05699dcec3);
+            
+        
+
+        circle_marker_b64ab9cab81e31761b7095b55345ba14.bindPopup(popup_0e3106c5443e748cc3d9fbeac4ff1b75)
+        ;
+
+        
+    
+    
+            circle_marker_b64ab9cab81e31761b7095b55345ba14.bindTooltip(
+                `<div>
+                     2026-06-25 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a985d516d62c96fff66ad98f0f39865 = L.circleMarker(
+                [50.42335, 30.398457],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_59354fc747345c79a8de0fe8cac8b865 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_c1308d663dd661533519fe58c9ae4f42 = $(`<div id="html_c1308d663dd661533519fe58c9ae4f42" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-16 01:00<br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:3cb3ed00<hr style="margin:6px 0">           RA targeted the area in the raion with ballistic missiles, damaging warehouses.         </div>         </div>`)[0];
+                popup_59354fc747345c79a8de0fe8cac8b865.setContent(html_c1308d663dd661533519fe58c9ae4f42);
+            
+        
+
+        circle_marker_5a985d516d62c96fff66ad98f0f39865.bindPopup(popup_59354fc747345c79a8de0fe8cac8b865)
+        ;
+
+        
+    
+    
+            circle_marker_5a985d516d62c96fff66ad98f0f39865.bindTooltip(
+                `<div>
+                     2026-07-16 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01b9630f43eee409e3f8d977eb3cfc18 = L.circleMarker(
+                [50.45589, 30.657648],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_bc038f5002296e256326ebfeafb2dd10 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_ee3a721721b66e11de057d49cc6ba49d = $(`<div id="html_ee3a721721b66e11de057d49cc6ba49d" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-11 03:00<br>           <b>Area:</b> Dniprovskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:4038a58e<hr style="margin:6px 0">           RA targeted the area in the raion with ballistic missiles, damaging warehouses.         </div>         </div>`)[0];
+                popup_bc038f5002296e256326ebfeafb2dd10.setContent(html_ee3a721721b66e11de057d49cc6ba49d);
+            
+        
+
+        circle_marker_01b9630f43eee409e3f8d977eb3cfc18.bindPopup(popup_bc038f5002296e256326ebfeafb2dd10)
+        ;
+
+        
+    
+    
+            circle_marker_01b9630f43eee409e3f8d977eb3cfc18.bindTooltip(
+                `<div>
+                     2026-07-11 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a4744ef2d240f6099fc8200955939a8 = L.circleMarker(
+                [50.41452, 30.41144],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_199648aacdd27a1d7e7c8d5f43aa3822 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_3629c73cd30731024c0177c27fa4abb2 = $(`<div id="html_3629c73cd30731024c0177c27fa4abb2" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-08 01:00<br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:59e20656<hr style="margin:6px 0">           RA targeted the area in the city with ballistic missiles, killing a female civilian, injuring 2 civilians, damaging an administrative building, warehouses and a tram depot.         </div>         </div>`)[0];
+                popup_199648aacdd27a1d7e7c8d5f43aa3822.setContent(html_3629c73cd30731024c0177c27fa4abb2);
+            
+        
+
+        circle_marker_9a4744ef2d240f6099fc8200955939a8.bindPopup(popup_199648aacdd27a1d7e7c8d5f43aa3822)
+        ;
+
+        
+    
+    
+            circle_marker_9a4744ef2d240f6099fc8200955939a8.bindTooltip(
+                `<div>
+                     2026-07-08 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2eed9ce9065f5975f3ad9c9e5acd33c1 = L.circleMarker(
+                [50.45765, 30.48047],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_7a38cbfa4ae8c722370c9fc020e7e215 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_872ee3ae40c5a6e74959a9b8d97d689d = $(`<div id="html_872ee3ae40c5a6e74959a9b8d97d689d" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 <br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:6dbeee34<hr style="margin:6px 0">           RA targeted the area in the city with a missile, damaging apartment buildings.         </div>         </div>`)[0];
+                popup_7a38cbfa4ae8c722370c9fc020e7e215.setContent(html_872ee3ae40c5a6e74959a9b8d97d689d);
+            
+        
+
+        circle_marker_2eed9ce9065f5975f3ad9c9e5acd33c1.bindPopup(popup_7a38cbfa4ae8c722370c9fc020e7e215)
+        ;
+
+        
+    
+    
+            circle_marker_2eed9ce9065f5975f3ad9c9e5acd33c1.bindTooltip(
+                `<div>
+                     2026-05-24 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7574ead9d058cbc3cc835d2bacb33f96 = L.circleMarker(
+                [50.42765, 30.68332],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_49f622a378ce89fea4230594e9df059e = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_84c727b4a4d673ff038889658f19a351 = $(`<div id="html_84c727b4a4d673ff038889658f19a351" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-16 01:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:7b71eff2<hr style="margin:6px 0">           RA targeted the area in the city district with ballistic missiles, killing 2 civilians, injuring 6 civilians, damaging an industrial facility and vehicles.         </div>         </div>`)[0];
+                popup_49f622a378ce89fea4230594e9df059e.setContent(html_84c727b4a4d673ff038889658f19a351);
+            
+        
+
+        circle_marker_7574ead9d058cbc3cc835d2bacb33f96.bindPopup(popup_49f622a378ce89fea4230594e9df059e)
+        ;
+
+        
+    
+    
+            circle_marker_7574ead9d058cbc3cc835d2bacb33f96.bindTooltip(
+                `<div>
+                     2026-07-16 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c327d9b1de953929a212acda168a88c = L.circleMarker(
+                [50.418503, 30.67004],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_7f3b66abab0b3d6b4fb5ad4cd895356d = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_d694765c98b27b805f244f70aeece701 = $(`<div id="html_d694765c98b27b805f244f70aeece701" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-25 21:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Attempted<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:8f0a8c02<hr style="margin:6px 0">           RA targeted the city with a ballistic missile, which was intercepted over the city, injuring 2 civilians and damaging a warehouse.         </div>         </div>`)[0];
+                popup_7f3b66abab0b3d6b4fb5ad4cd895356d.setContent(html_d694765c98b27b805f244f70aeece701);
+            
+        
+
+        circle_marker_4c327d9b1de953929a212acda168a88c.bindPopup(popup_7f3b66abab0b3d6b4fb5ad4cd895356d)
+        ;
+
+        
+    
+    
+            circle_marker_4c327d9b1de953929a212acda168a88c.bindTooltip(
+                `<div>
+                     2026-06-25 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fd6eb8dfe6c44bd09dc00108f4d57f5 = L.circleMarker(
+                [50.45542, 30.64385],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_9cfbbb4007b9578d4bc4538032757e43 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_a4f3e6ac4938f9c04f9dfdd37cf2dcad = $(`<div id="html_a4f3e6ac4938f9c04f9dfdd37cf2dcad" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-19 02:00<br>           <b>Area:</b> Desnianskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:907fc7f9<hr style="margin:6px 0">           RA targeted the area in the district with missiles, damaging industrial facilities and warehouses.         </div>         </div>`)[0];
+                popup_9cfbbb4007b9578d4bc4538032757e43.setContent(html_a4f3e6ac4938f9c04f9dfdd37cf2dcad);
+            
+        
+
+        circle_marker_8fd6eb8dfe6c44bd09dc00108f4d57f5.bindPopup(popup_9cfbbb4007b9578d4bc4538032757e43)
+        ;
+
+        
+    
+    
+            circle_marker_8fd6eb8dfe6c44bd09dc00108f4d57f5.bindTooltip(
+                `<div>
+                     2026-07-19 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3f6af373770f9db6556ca4523b75123 = L.circleMarker(
+                [50.40261, 30.67248],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_ffdcc694b01d55da78dbf1ca1f45d156 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_019ed509fa148f715ab09e32326cd4c3 = $(`<div id="html_019ed509fa148f715ab09e32326cd4c3" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-14 00:00<br>           <b>Area:</b> Darnytskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:942f5aea<hr style="margin:6px 0">           RA targeted the area in the city with ballistic missiles, damaging an industrial facility, vehicles and educational facilities.         </div>         </div>`)[0];
+                popup_ffdcc694b01d55da78dbf1ca1f45d156.setContent(html_019ed509fa148f715ab09e32326cd4c3);
+            
+        
+
+        circle_marker_c3f6af373770f9db6556ca4523b75123.bindPopup(popup_ffdcc694b01d55da78dbf1ca1f45d156)
+        ;
+
+        
+    
+    
+            circle_marker_c3f6af373770f9db6556ca4523b75123.bindTooltip(
+                `<div>
+                     2026-07-14 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de573f33743665f93193a02b5db5fda2 = L.circleMarker(
+                [50.38472, 30.5459],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_1e622df559374f589db8c9784f4ea602 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_3ef7e82e7a7b23035d687025ce2c374f = $(`<div id="html_3ef7e82e7a7b23035d687025ce2c374f" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-14 00:00<br>           <b>Area:</b> Holosiivskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:99fa03db<hr style="margin:6px 0">           RA targeted the area in the raion with ballistic missiles, damaging warehouses.         </div>         </div>`)[0];
+                popup_1e622df559374f589db8c9784f4ea602.setContent(html_3ef7e82e7a7b23035d687025ce2c374f);
+            
+        
+
+        circle_marker_de573f33743665f93193a02b5db5fda2.bindPopup(popup_1e622df559374f589db8c9784f4ea602)
+        ;
+
+        
+    
+    
+            circle_marker_de573f33743665f93193a02b5db5fda2.bindTooltip(
+                `<div>
+                     2026-07-14 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_923cd8cba3094fd17fff8da9868903c9 = L.circleMarker(
+                [50.44979, 30.52807],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_f5c5dbf53ecfd724e7ee868aa1f180fa = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_0ab2eb3a968a95e644bde7d934e7aa7b = $(`<div id="html_0ab2eb3a968a95e644bde7d934e7aa7b" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 03:00<br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Attempted<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:a59951a3<hr style="margin:6px 0">           RA targeted the area in the city with missiles, which were intercepted. The blast wave and falling debris damaged administrative and civilian cultural infrastructure, including national museums, a library, the Cabinet of Ministers building and the National Bank of Ukraine. The strikes also damaged a metro station, sports facilities, commercial properties (hotels, business centres), IO offices and apartment buildings.         </div>         </div>`)[0];
+                popup_f5c5dbf53ecfd724e7ee868aa1f180fa.setContent(html_0ab2eb3a968a95e644bde7d934e7aa7b);
+            
+        
+
+        circle_marker_923cd8cba3094fd17fff8da9868903c9.bindPopup(popup_f5c5dbf53ecfd724e7ee868aa1f180fa)
+        ;
+
+        
+    
+    
+            circle_marker_923cd8cba3094fd17fff8da9868903c9.bindTooltip(
+                `<div>
+                     2026-05-24 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39fa1aee1e7996cf8b1e3ee1e337a806 = L.circleMarker(
+                [50.44522, 30.41798],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_52c83561e2dec19c11eb5bb3f17ca29d = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_a205c736506d319b155c55fa47c76f18 = $(`<div id="html_a205c736506d319b155c55fa47c76f18" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-19 02:00<br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:b945bce0<hr style="margin:6px 0">           RA targeted the area in the district with missiles, injuring 8 civilians, damaging an industrial facility, at least 2 apartment buildings, vehicles, commercial facilities and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_52c83561e2dec19c11eb5bb3f17ca29d.setContent(html_a205c736506d319b155c55fa47c76f18);
+            
+        
+
+        circle_marker_39fa1aee1e7996cf8b1e3ee1e337a806.bindPopup(popup_52c83561e2dec19c11eb5bb3f17ca29d)
+        ;
+
+        
+    
+    
+            circle_marker_39fa1aee1e7996cf8b1e3ee1e337a806.bindTooltip(
+                `<div>
+                     2026-07-19 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d52b7f81ae6564a744f9c6cfcc3dc2bf = L.circleMarker(
+                [50.46348, 30.59881],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_8b326c0ed7a5397ef2e0069ac70f7704 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_dc197a3fc6de2255af23f50187935aba = $(`<div id="html_dc197a3fc6de2255af23f50187935aba" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-19 <br>           <b>Area:</b> Dniprovskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:bf93f279<hr style="margin:6px 0">           RA targeted the area in the district with missiles, damaging outbuildings and vehicles.         </div>         </div>`)[0];
+                popup_8b326c0ed7a5397ef2e0069ac70f7704.setContent(html_dc197a3fc6de2255af23f50187935aba);
+            
+        
+
+        circle_marker_d52b7f81ae6564a744f9c6cfcc3dc2bf.bindPopup(popup_8b326c0ed7a5397ef2e0069ac70f7704)
+        ;
+
+        
+    
+    
+            circle_marker_d52b7f81ae6564a744f9c6cfcc3dc2bf.bindTooltip(
+                `<div>
+                     2026-07-19 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b15221d04bd02397e60fea1bf76dc3e = L.circleMarker(
+                [50.413456, 30.428665],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_a55096b2adffb155f3ef9a9f42c80944 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_ccb4c4da339e22594d626d81dc985c2d = $(`<div id="html_ccb4c4da339e22594d626d81dc985c2d" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-11 03:00<br>           <b>Area:</b> Solomianskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:d0d9616e<hr style="margin:6px 0">           RA targeted the area in the city with ballistic missiles, injuring 12 civilians, damaging an industrial facility, office building, apartment buildings and a locomotive.         </div>         </div>`)[0];
+                popup_a55096b2adffb155f3ef9a9f42c80944.setContent(html_ccb4c4da339e22594d626d81dc985c2d);
+            
+        
+
+        circle_marker_6b15221d04bd02397e60fea1bf76dc3e.bindPopup(popup_a55096b2adffb155f3ef9a9f42c80944)
+        ;
+
+        
+    
+    
+            circle_marker_6b15221d04bd02397e60fea1bf76dc3e.bindTooltip(
+                `<div>
+                     2026-07-11 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76f45b4d305452955449f04a204bad78 = L.circleMarker(
+                [50.4587, 30.48694],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_165f969e4202a3535b128d625c8014ad = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_cb22f0dbb83ea823dfd21c1ff322dc60 = $(`<div id="html_cb22f0dbb83ea823dfd21c1ff322dc60" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-19 02:00<br>           <b>Area:</b> Shevchenkivskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:d1d83c9c<hr style="margin:6px 0">           RA targeted the area in the district with missiles, killing a woman, injuring at least 7 civilians, damaging an industrial facility, apartment buildings (including the residences of 2 INGO staff members), administrative buildings, a subway station, a market, vehicles and other civilian infrastructure.         </div>         </div>`)[0];
+                popup_165f969e4202a3535b128d625c8014ad.setContent(html_cb22f0dbb83ea823dfd21c1ff322dc60);
+            
+        
+
+        circle_marker_76f45b4d305452955449f04a204bad78.bindPopup(popup_165f969e4202a3535b128d625c8014ad)
+        ;
+
+        
+    
+    
+            circle_marker_76f45b4d305452955449f04a204bad78.bindTooltip(
+                `<div>
+                     2026-07-19 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3c394d16be361541fbd065ae5bf7cc8c = L.circleMarker(
+                [50.5238, 30.63343],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_4f0b73842921c9df488ac09fc810114a = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_5a7cd7a4711368829dcd25ac7374f990 = $(`<div id="html_5a7cd7a4711368829dcd25ac7374f990" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-07-08 01:00<br>           <b>Area:</b> Desnianskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:d2346da8<hr style="margin:6px 0">           RA targeted the area in the city with ballistic missiles, damaging warehouses.         </div>         </div>`)[0];
+                popup_4f0b73842921c9df488ac09fc810114a.setContent(html_5a7cd7a4711368829dcd25ac7374f990);
+            
+        
+
+        circle_marker_3c394d16be361541fbd065ae5bf7cc8c.bindPopup(popup_4f0b73842921c9df488ac09fc810114a)
+        ;
+
+        
+    
+    
+            circle_marker_3c394d16be361541fbd065ae5bf7cc8c.bindTooltip(
+                `<div>
+                     2026-07-08 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fde1bf2a9bae4ff32ce4357bdb517714 = L.circleMarker(
+                [50.4527, 30.38304],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_0309ab84a55771aee0fc8002095d68f9 = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_1deee872150969426ef81f692e8d2583 = $(`<div id="html_1deee872150969426ef81f692e8d2583" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-06-02 <br>           <b>Area:</b> Sviatoshynskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:f7c3d79c<hr style="margin:6px 0">           RA attacked the area in the raion with a missile, damaging the tax inspection office, apartment buildings, vehicles and a healthcare facility.         </div>         </div>`)[0];
+                popup_0309ab84a55771aee0fc8002095d68f9.setContent(html_1deee872150969426ef81f692e8d2583);
+            
+        
+
+        circle_marker_fde1bf2a9bae4ff32ce4357bdb517714.bindPopup(popup_0309ab84a55771aee0fc8002095d68f9)
+        ;
+
+        
+    
+    
+            circle_marker_fde1bf2a9bae4ff32ce4357bdb517714.bindTooltip(
+                `<div>
+                     2026-06-02 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b22945020a77029716fab214be37d58 = L.circleMarker(
+                [50.48424, 30.485588],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_444df377261fca1801c75042d801a01d = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_d72ba953c31d08bbfdcd6323afb54807 = $(`<div id="html_d72ba953c31d08bbfdcd6323afb54807" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-14 06:00<br>           <b>Area:</b> Obolonskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:fb279fe3<hr style="margin:6px 0">           RA attacked the city with cluster ballistic missiles, damaging the office building, an industrial facility, an apartment building and at least 30 vehicles.         </div>         </div>`)[0];
+                popup_444df377261fca1801c75042d801a01d.setContent(html_d72ba953c31d08bbfdcd6323afb54807);
+            
+        
+
+        circle_marker_2b22945020a77029716fab214be37d58.bindPopup(popup_444df377261fca1801c75042d801a01d)
+        ;
+
+        
+    
+    
+            circle_marker_2b22945020a77029716fab214be37d58.bindTooltip(
+                `<div>
+                     2026-05-14 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a97d5fcae1fb20a8a8ccc3bc952924c = L.circleMarker(
+                [50.41996, 30.52673],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_46ad0522b69528285b5326c054b1bef3);
+        
+    
+        var popup_7c3a0f332a87816c0ce0e10f2c11fb8a = L.popup({
+  "maxWidth": 420,
+});
+
+        
+            
+                var html_df08de8dab8268dbd7e906c8421d20a5 = $(`<div id="html_df08de8dab8268dbd7e906c8421d20a5" style="width: 100.0%; height: 100.0%;">         <div style="width:360px;font-family:Arial,sans-serif;font-size:12px;line-height:1.35">           <b>Date:</b> 2026-05-24 <br>           <b>Area:</b> Pecherskyi<br>           <b>Category:</b> Rockets &amp; Missiles<br>           <b>Result:</b> Perpetrated<br>           <b>Actor:</b> Russian Forces<br>           <b>Incident ID:</b> ukr:fe522b4b<hr style="margin:6px 0">           RA targeted the area in the city with a missile, damaging an apartment building, underground parking and vehicles.         </div>         </div>`)[0];
+                popup_7c3a0f332a87816c0ce0e10f2c11fb8a.setContent(html_df08de8dab8268dbd7e906c8421d20a5);
+            
+        
+
+        circle_marker_0a97d5fcae1fb20a8a8ccc3bc952924c.bindPopup(popup_7c3a0f332a87816c0ce0e10f2c11fb8a)
+        ;
+
+        
+    
+    
+            circle_marker_0a97d5fcae1fb20a8a8ccc3bc952924c.bindTooltip(
+                `<div>
+                     2026-05-24 — Rockets & Missiles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_46ad0522b69528285b5326c054b1bef3.addTo(feature_group_b913caaf5fdc0ac74edcde5e5e5c5adf);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topright",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_267ad97d38a0f0b06f2b7a4f5829a9f1);
+        
+    
+            var measure_control_500de1596cbf01e34aea1d7fb657cc49 = new L.Control.Measure(
+                {
+  "position": "topleft",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "kilometers",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_267ad97d38a0f0b06f2b7a4f5829a9f1.addControl(measure_control_500de1596cbf01e34aea1d7fb657cc49);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            var layer_control_fdf441a9dfc91e2f2ec8c4a5dab99ef3_layers = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_5ac248be6c581275898d8cfd26101f5e,
+                    "Light basemap" : tile_layer_68405ffda5b635bf2ee9f2d9b1b2c307,
+                },
+                overlays :  {
+                    "Heatmap \u2014 all incidents (79)" : feature_group_9e87809f4c0e9b7f14b14f2f36d00d96,
+                    "CO4: All other combinations (32)" : feature_group_ff6d725edcd08afab61bf55d54241a83,
+                    "Drone (24)" : feature_group_77d7f6ff6c454982a1f13e983234762a,
+                    "Other (1)" : feature_group_a7005d124d16ae3877ed952632306aa5,
+                    "Rockets \u0026 Missiles (22)" : feature_group_b913caaf5fdc0ac74edcde5e5e5c5adf,
+                },
+            };
+            let layer_control_fdf441a9dfc91e2f2ec8c4a5dab99ef3 = L.control.layers(
+                layer_control_fdf441a9dfc91e2f2ec8c4a5dab99ef3_layers.base_layers,
+                layer_control_fdf441a9dfc91e2f2ec8c4a5dab99ef3_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_267ad97d38a0f0b06f2b7a4f5829a9f1);
+
+        
+</script>
+</html>
